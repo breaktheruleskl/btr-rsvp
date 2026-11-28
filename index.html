@@ -281,8 +281,8 @@
           <div class="sub-label">Select your private session.</div>
           <div class="date-options">
             
-            <!-- 20 Dec 置灰不可点击 -->
-            <div class="date-card disabled" data-value="20 Dec · Cozy Christmas Pajama Party">
+            <!-- 20 Dec 已开放可点击 -->
+            <div class="date-card" data-value="20 Dec · Cozy Christmas Pajama Party">
               <div class="date-main">20 Dec</div>
               <div class="date-sub">Cozy Christmas Pajama Party</div>
             </div>
@@ -330,9 +330,9 @@
         </div>
       </div>
 
-      <!-- ================= 14 Nov 的第二页 ================= -->
+      <!-- ================= 20 Dec 的第二页 ================= -->
       <div id="page2-ms3" class="form-page">
-        <div class="private-badge">Private Event · By Invitation Only</div>
+        <div class="private-badge">Cozy Christmas Pajama Party · Private Event</div>
         <div class="form-group">
           <label for="secrets-ms3">Any final secrets?<span class="optional-mark">Optional</span></label>
           <div class="sub-label" style="font-weight: normal;">关于当晚，你还有什么是想让我们提前知道的？<br>（例如：酒精过敏不能饮酒、忌口、或者极度社恐）</div>
@@ -348,35 +348,17 @@
         <div class="form-group">
           <label>选择票种 / Select Your Ticket *</label>
           <div class="ticket-options">
-            <div class="ticket-card selected" data-link="https://buy.stripe.com/00weVd30L9j37h4dIb5Rm04" data-name="SINGLE PASS (RM 159)" data-price="159">
+            <div class="ticket-card selected" data-link="https://buy.stripe.com/28EdR9atd66R1WK7jN5Rm07" data-name="COZY CHRISTMAS PASS (RM 249)" data-price="249">
               <div class="ticket-radio"></div>
               <div class="ticket-header">
-                <div class="ticket-title">SINGLE PASS<span class="ticket-title-sub">单人票</span></div>
-                <div class="ticket-price">RM 159</div>
+                <div class="ticket-title">COZY CHRISTMAS PASS<span class="ticket-title-sub">圣诞睡衣派对入场票</span></div>
+                <div class="ticket-price">RM 249</div>
               </div>
-              <div class="ticket-desc">包含蛋糕 (Cake), 工具 (Tools), and 1 Drink (Cocktail / Mocktail).</div>
-            </div>
-
-            <div class="ticket-card" data-link="https://buy.stripe.com/3cI28r6cX8eZdFs8nR5Rm06" data-name="SHARE CAKE PASS (RM 199)" data-price="199">
-              <div class="ticket-radio"></div>
-              <div class="ticket-header">
-                <div class="ticket-title">SHARE CAKE PASS<span class="ticket-title-sub">双人共享蛋糕票</span></div>
-                <div class="ticket-price">RM 199</div>
-              </div>
-              <div class="ticket-desc">包含两人共享一个蛋糕 (Share 1 Cake), 工具 (Tools), and 2 Drinks.</div>
-            </div>
-            
-            <div class="ticket-card" data-link="https://buy.stripe.com/dRm9AT7h1gLv58WbA35Rm05" data-name="DOUBLE PASS (RM 298)" data-price="298">
-              <div class="ticket-radio"></div>
-              <div class="ticket-header">
-                <div class="ticket-title">DOUBLE PASS<span class="ticket-title-sub">双人优惠套票</span></div>
-                <div class="ticket-price">RM 298</div>
-              </div>
-              <div class="ticket-desc">包含双人份蛋糕 (2 Cakes), 工具 (Tools), and 2 Drinks.</div>
+              <div class="ticket-desc">Cozy Christmas Pajama Party 专属入场资格。</div>
             </div>
           </div>
-          <input type="hidden" id="selectedTicketLink" value="https://buy.stripe.com/00weVd30L9j37h4dIb5Rm04">
-          <input type="hidden" id="selectedTicketType" value="SINGLE PASS (RM 159)">
+          <input type="hidden" id="selectedTicketLink" value="https://buy.stripe.com/28EdR9atd66R1WK7jN5Rm07">
+          <input type="hidden" id="selectedTicketType" value="COZY CHRISTMAS PASS (RM 249)">
         </div>
 
         <div class="form-group">
@@ -403,7 +385,7 @@
         <div id="tngo-area">
           <div class="tngo-price-box">
             <div style="font-size: 11px; opacity: 0.8; margin-bottom: 4px; letter-spacing: 1px;">AMOUNT TO PAY (应付金额)</div>
-            <div id="tngo-final-price" style="font-size: 26px; font-weight: 900; color: var(--cyan-color); text-shadow: 0 0 10px rgba(0,240,255,0.4);">RM 159</div>
+            <div id="tngo-final-price" style="font-size: 26px; font-weight: 900; color: var(--cyan-color); text-shadow: 0 0 10px rgba(0,240,255,0.4);">RM 249</div>
             <div id="promo-msg" style="font-size: 10px; color: var(--cyan-color); margin-top: 6px; display: none; font-style: italic;">✓ 优惠码已生效</div>
           </div>
 
@@ -631,7 +613,6 @@
         document.getElementById('mainHeader').style.display = 'none';
         if(musicBtn) musicBtn.style.display = 'none';
 
-        // 直接显示极简成功文案
         document.getElementById('successDesc').innerHTML = '支付已确认。<br>专属派对暗号及坐标将在 24 小时内发送至妳的 WhatsApp。';
         document.getElementById('page3').classList.add('active'); 
       }
@@ -666,7 +647,7 @@
       });
     });
 
-    // 动态计算 14 Nov 价格逻辑
+    // 动态计算 20 Dec 价格逻辑
     const promoInput = document.getElementById('promo-code');
     const tngoFinalPriceEl = document.getElementById('tngo-final-price');
     const promoMsgEl = document.getElementById('promo-msg');
@@ -674,12 +655,12 @@
     function updateTngoPrice() {
       if (!tngoFinalPriceEl) return;
       const activeTicket = document.querySelector('#page2-ms3 .ticket-card.selected');
-      let basePrice = activeTicket ? parseInt(activeTicket.dataset.price) : 159;
+      let basePrice = activeTicket ? parseInt(activeTicket.dataset.price) : 249;
       let code = promoInput ? promoInput.value.trim() : "";
       let discount = 0;
       
       if (code !== "") {
-        if (code === "thisispromocode") { // 此处替换你需要的优惠码
+        if (code === "thisispromocode") {
           discount = 10;
           promoMsgEl.style.display = 'block';
           promoMsgEl.style.color = 'var(--cyan-color)';
@@ -699,7 +680,7 @@
 
     if (promoInput) promoInput.addEventListener('input', updateTngoPrice);
 
-    // 14 Nov Ticket & Payment Selection
+    // 20 Dec Ticket & Payment Selection
     const ticketCards = document.querySelectorAll('#page2-ms3 .ticket-card');
     const selectedTicketLink = document.getElementById('selectedTicketLink');
     const selectedTicketType = document.getElementById('selectedTicketType');
@@ -773,7 +754,7 @@
           if (selectedDateInput.value.includes('14 Feb')) {
             document.getElementById('page2-btr').classList.add('active');
           } else {
-            document.getElementById('page1').classList.add('active');
+            document.getElementById('page2-ms3').classList.add('active');
           }
           btn.textContent = originalText;
           window.scrollTo(0, 0); 
@@ -857,18 +838,75 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
         }).then(() => {
-          // 提交成功，隐藏当前页面和头部
           document.getElementById('page2-btr').classList.remove('active');
           document.getElementById('mainHeader').style.display = 'none';
           if(musicBtn) musicBtn.style.display = 'none';
 
-          // 直接显示极简成功文案
           document.getElementById('successDesc').innerHTML = '妳的报名资料我们已成功接收。<br>如果我们匹配到合适的人选，将在近期通过 WhatsApp 与妳联系，届时再完成 RM 99 的付款即可。';
           document.getElementById('page3').classList.add('active'); 
           window.scrollTo(0, 0);
         }).catch(err => {
           console.log('Sync error:', err);
           window.location.reload(); 
+        });
+
+      } else {
+        // 20 Dec 提交流程 (Stripe / TNG)
+        const submitBtn = document.getElementById('finalSubmitBtnMs3');
+        const payMethod = selectedPaymentMethod.value;
+        const refInput = document.getElementById('tngo-ref');
+        
+        if (payMethod === 'tngo' && !refInput.value.trim()) {
+          refInput.classList.add('error-border');
+          document.getElementById('err-tngo-ref').style.display = 'block';
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = '锁定中，正在处理...';
+
+        const userName = document.getElementById('name').value;
+        localStorage.setItem('rsvp_name', userName);
+        localStorage.setItem('rsvp_flow', 'ms3');
+
+        const payload = {
+          date: selectedDateInput.value,
+          name: userName,
+          birthday: document.getElementById('birthday').value,
+          whatsapp: document.getElementById('whatsapp').value,
+          mbti: document.getElementById('mbti').value,
+          referral: document.getElementById('referral-ms3').value,
+          secrets: document.getElementById('secrets-ms3').value,
+          paymentMethod: payMethod,
+          referenceId: payMethod === 'tngo' ? refInput.value.trim() : "",
+          ticket: selectedTicketType.value,
+          promoCode: payMethod === 'tngo' && promoInput ? promoInput.value.trim() : ""
+        };
+
+        fetch(SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        }).then(() => {
+          if (payMethod === 'stripe') {
+            window.location.href = selectedTicketLink.value;
+          } else {
+            document.getElementById('page2-ms3').classList.remove('active');
+            document.getElementById('mainHeader').style.display = 'none';
+            if(musicBtn) musicBtn.style.display = 'none';
+
+            document.getElementById('successDesc').innerHTML = '妳的报名与转账单号我们已收到。<br>核对完成后，专属派对暗号及坐标将在 24 小时内发送至妳的 WhatsApp。';
+            document.getElementById('page3').classList.add('active');
+            window.scrollTo(0, 0);
+          }
+        }).catch(err => {
+          console.log('Sync error:', err);
+          if (payMethod === 'stripe') {
+            window.location.href = selectedTicketLink.value;
+          } else {
+            window.location.reload();
+          }
         });
       }
     }
