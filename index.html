@@ -348,7 +348,7 @@
         <div class="form-group">
           <label>选择票种 / Select Your Ticket *</label>
           <div class="ticket-options">
-            <div class="ticket-card selected" data-link="https://buy.stripe.com/28EdR9atd66R1WK7jN5Rm07" data-name="COZY CHRISTMAS PASS (RM 199)" data-price="199">
+            <div class="ticket-card selected" data-link="https://buy.stripe.com/28EbJ1gRB7aV7h46fJ5Rm08" data-name="COZY CHRISTMAS PASS (RM 199)" data-price="199">
               <div class="ticket-radio"></div>
               <div class="ticket-header">
                 <div class="ticket-title">COZY CHRISTMAS PASS<span class="ticket-title-sub">圣诞睡衣派对入场票</span></div>
@@ -655,7 +655,7 @@
     function updateTngoPrice() {
       if (!tngoFinalPriceEl) return;
       const activeTicket = document.querySelector('#page2-ms3 .ticket-card.selected');
-      let basePrice = activeTicket ? parseInt(activeTicket.dataset.price) : 249;
+      let basePrice = activeTicket ? parseInt(activeTicket.dataset.price) : 199;
       let code = promoInput ? promoInput.value.trim() : "";
       let discount = 0;
       
