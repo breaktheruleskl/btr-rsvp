@@ -243,7 +243,7 @@
     .payment-title { font-size: 13px; font-weight: 900; letter-spacing: 0.5px; }
     .payment-sub { font-size: 10px; font-weight: normal; opacity: 0.7; margin-top: 3px; }
 
-    #tngo-area { display: none; margin-bottom: 24px; text-align: center; border: 2px dashed rgba(223, 127, 128, 0.4); border-radius: 12px; padding: 24px 16px; background: rgba(0, 0, 0, 0.2); animation: fadeIn 0.4s ease; }
+    #tngo-area { display: block; margin-bottom: 24px; text-align: center; border: 2px dashed rgba(223, 127, 128, 0.4); border-radius: 12px; padding: 24px 16px; background: rgba(0, 0, 0, 0.2); animation: fadeIn 0.4s ease; }
     #tngo-area img { width: 260px; height: 260px; object-fit: contain; border-radius: 8px; margin-bottom: 16px; border: 2px solid var(--text-color); background: #fff; box-shadow: 0 0 15px rgba(223, 127, 128, 0.2); }
     .tngo-price-box { background: rgba(0, 240, 255, 0.05); border: 1px solid var(--cyan-color); border-radius: 10px; padding: 16px; margin-bottom: 20px; box-shadow: 0 0 15px rgba(0, 240, 255, 0.1); }
 
@@ -348,30 +348,22 @@
         <div class="form-group">
           <label>选择票种 / Select Your Ticket *</label>
           <div class="ticket-options">
-            <div class="ticket-card selected" data-link="https://buy.stripe.com/28EbJ1gRB7aV7h46fJ5Rm08" data-name="COZY CHRISTMAS PASS (RM 199)" data-price="199">
+            <div class="ticket-card selected" data-name="COZY CHRISTMAS PASS (RM 99)" data-price="99">
               <div class="ticket-radio"></div>
               <div class="ticket-header">
                 <div class="ticket-title">COZY CHRISTMAS PASS<span class="ticket-title-sub">圣诞睡衣派对入场票</span></div>
-                <div class="ticket-price">RM 199</div>
+                <div class="ticket-price">RM 99</div>
               </div>
               <div class="ticket-desc">Cozy Christmas Pajama Party 专属入场资格。</div>
             </div>
           </div>
-          <input type="hidden" id="selectedTicketLink" value="https://buy.stripe.com/28EbJ1gRB7aV7h46fJ5Rm08">
-          <input type="hidden" id="selectedTicketType" value="COZY CHRISTMAS PASS (RM 199)">
+          <input type="hidden" id="selectedTicketType" value="COZY CHRISTMAS PASS (RM 99)">
         </div>
 
         <div class="form-group">
           <label>支付方式 / Payment Method *</label>
           <div class="payment-options">
-            <div class="payment-card selected" data-method="stripe">
-              <div class="ticket-radio"></div>
-              <div>
-                <div class="payment-title">Credit Card / Apple Pay</div>
-                <div class="payment-sub">安全便捷，自动验证</div>
-              </div>
-            </div>
-            <div class="payment-card" data-method="tngo">
+            <div class="payment-card selected" data-method="tngo">
               <div class="ticket-radio"></div>
               <div>
                 <div class="payment-title">TNG / DuitNow / Alipay</div>
@@ -379,13 +371,13 @@
               </div>
             </div>
           </div>
-          <input type="hidden" id="selectedPaymentMethod" value="stripe">
+          <input type="hidden" id="selectedPaymentMethod" value="tngo">
         </div>
 
         <div id="tngo-area">
           <div class="tngo-price-box">
             <div style="font-size: 11px; opacity: 0.8; margin-bottom: 4px; letter-spacing: 1px;">AMOUNT TO PAY (应付金额)</div>
-            <div id="tngo-final-price" style="font-size: 26px; font-weight: 900; color: var(--cyan-color); text-shadow: 0 0 10px rgba(0,240,255,0.4);">RM 199</div>
+            <div id="tngo-final-price" style="font-size: 26px; font-weight: 900; color: var(--cyan-color); text-shadow: 0 0 10px rgba(0,240,255,0.4);">RM 99</div>
             <div id="promo-msg" style="font-size: 10px; color: var(--cyan-color); margin-top: 6px; display: none; font-style: italic;">✓ 优惠码已生效</div>
           </div>
 
@@ -423,7 +415,7 @@
         <div class="btn-group" style="padding-bottom: 20px;">
           <a href="#" class="back-link" onclick="prevToPage1('page2-ms3')">← BACK</a>
         </div>
-        <button type="button" id="finalSubmitBtnMs3" class="submit-btn-solid" onclick="executeSubmit()">LOCK MY SPOT (锁定席位并付款)</button>
+        <button type="button" id="finalSubmitBtnMs3" class="submit-btn-solid" onclick="executeSubmit()">LOCK MY SPOT (确认并提交)</button>
       </div>
 
 
@@ -605,19 +597,6 @@
       }
     });
 
-    window.addEventListener('DOMContentLoaded', () => {
-      const urlParams = new URLSearchParams(window.location.search);
-      // Stripe付款成功回调
-      if (urlParams.get('status') === 'paid') {
-        document.getElementById('page1').classList.remove('active');
-        document.getElementById('mainHeader').style.display = 'none';
-        if(musicBtn) musicBtn.style.display = 'none';
-
-        document.getElementById('successDesc').innerHTML = '支付已确认。<br>专属派对暗号及坐标将在 24 小时内发送至妳的 WhatsApp。';
-        document.getElementById('page3').classList.add('active'); 
-      }
-    });
-
     const dateCards = document.querySelectorAll('.date-card');
     const selectedDateInput = document.getElementById('selectedDate');
     dateCards.forEach(card => {
@@ -655,7 +634,7 @@
     function updateTngoPrice() {
       if (!tngoFinalPriceEl) return;
       const activeTicket = document.querySelector('#page2-ms3 .ticket-card.selected');
-      let basePrice = activeTicket ? parseInt(activeTicket.dataset.price) : 199;
+      let basePrice = activeTicket ? parseInt(activeTicket.dataset.price) : 99;
       let code = promoInput ? promoInput.value.trim() : "";
       let discount = 0;
       
@@ -680,42 +659,19 @@
 
     if (promoInput) promoInput.addEventListener('input', updateTngoPrice);
 
-    // 20 Dec Ticket & Payment Selection
+    // 20 Dec Ticket Selection
     const ticketCards = document.querySelectorAll('#page2-ms3 .ticket-card');
-    const selectedTicketLink = document.getElementById('selectedTicketLink');
     const selectedTicketType = document.getElementById('selectedTicketType');
     ticketCards.forEach(card => {
       card.addEventListener('click', () => {
         ticketCards.forEach(c => c.classList.remove('selected'));
         card.classList.add('selected');
-        selectedTicketLink.value = card.dataset.link;
         if(selectedTicketType) selectedTicketType.value = card.dataset.name;
         updateTngoPrice();
       });
     });
 
-    const paymentCards = document.querySelectorAll('#page2-ms3 .payment-card');
     const selectedPaymentMethod = document.getElementById('selectedPaymentMethod');
-    const tngoArea = document.getElementById('tngo-area');
-    const submitBtnMs3 = document.getElementById('finalSubmitBtnMs3');
-
-    paymentCards.forEach(card => {
-      card.addEventListener('click', () => {
-        paymentCards.forEach(c => c.classList.remove('selected'));
-        card.classList.add('selected');
-        const method = card.dataset.method;
-        selectedPaymentMethod.value = method;
-        
-        if (method === 'tngo') {
-          tngoArea.style.display = 'block';
-          submitBtnMs3.textContent = 'LOCK MY SPOT (确认并提交)';
-          updateTngoPrice(); 
-        } else {
-          tngoArea.style.display = 'none';
-          submitBtnMs3.textContent = 'LOCK MY SPOT (锁定席位并付款)';
-        }
-      });
-    });
 
     // Remove Errors on typing for all inputs
     const allInputIds = [
@@ -755,6 +711,7 @@
             document.getElementById('page2-btr').classList.add('active');
           } else {
             document.getElementById('page2-ms3').classList.add('active');
+            updateTngoPrice();
           }
           btn.textContent = originalText;
           window.scrollTo(0, 0); 
@@ -851,12 +808,12 @@
         });
 
       } else {
-        // 20 Dec 提交流程 (Stripe / TNG)
+        // 20 Dec 提交流程 (仅 TNG / DuitNow / Alipay)
         const submitBtn = document.getElementById('finalSubmitBtnMs3');
         const payMethod = selectedPaymentMethod.value;
         const refInput = document.getElementById('tngo-ref');
         
-        if (payMethod === 'tngo' && !refInput.value.trim()) {
+        if (!refInput.value.trim()) {
           refInput.classList.add('error-border');
           document.getElementById('err-tngo-ref').style.display = 'block';
           return;
@@ -878,9 +835,9 @@
           referral: document.getElementById('referral-ms3').value,
           secrets: document.getElementById('secrets-ms3').value,
           paymentMethod: payMethod,
-          referenceId: payMethod === 'tngo' ? refInput.value.trim() : "",
+          referenceId: refInput.value.trim(),
           ticket: selectedTicketType.value,
-          promoCode: payMethod === 'tngo' && promoInput ? promoInput.value.trim() : ""
+          promoCode: promoInput ? promoInput.value.trim() : ""
         };
 
         fetch(SCRIPT_URL, {
@@ -889,24 +846,16 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
         }).then(() => {
-          if (payMethod === 'stripe') {
-            window.location.href = selectedTicketLink.value;
-          } else {
-            document.getElementById('page2-ms3').classList.remove('active');
-            document.getElementById('mainHeader').style.display = 'none';
-            if(musicBtn) musicBtn.style.display = 'none';
+          document.getElementById('page2-ms3').classList.remove('active');
+          document.getElementById('mainHeader').style.display = 'none';
+          if(musicBtn) musicBtn.style.display = 'none';
 
-            document.getElementById('successDesc').innerHTML = '妳的报名与转账单号我们已收到。<br>核对完成后，专属派对暗号及坐标将在 24 小时内发送至妳的 WhatsApp。';
-            document.getElementById('page3').classList.add('active');
-            window.scrollTo(0, 0);
-          }
+          document.getElementById('successDesc').innerHTML = '妳的报名与转账单号我们已收到。<br>核对完成后，专属派对暗号及坐标将在 24 小时内发送至妳的 WhatsApp。';
+          document.getElementById('page3').classList.add('active');
+          window.scrollTo(0, 0);
         }).catch(err => {
           console.log('Sync error:', err);
-          if (payMethod === 'stripe') {
-            window.location.href = selectedTicketLink.value;
-          } else {
-            window.location.reload();
-          }
+          window.location.reload();
         });
       }
     }
