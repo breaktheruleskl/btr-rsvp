@@ -348,16 +348,16 @@
         <div class="form-group">
           <label>选择票种 / Select Your Ticket *</label>
           <div class="ticket-options">
-            <div class="ticket-card selected" data-name="COZY CHRISTMAS PASS (RM 99)" data-price="99">
+            <div class="ticket-card selected" data-name="COZY CHRISTMAS PASS (RM 129)" data-price="129">
               <div class="ticket-radio"></div>
               <div class="ticket-header">
                 <div class="ticket-title">COZY CHRISTMAS PASS<span class="ticket-title-sub">圣诞睡衣派对入场票</span></div>
-                <div class="ticket-price">RM 99</div>
+                <div class="ticket-price">RM 129</div>
               </div>
               <div class="ticket-desc">Cozy Christmas Pajama Party 专属入场资格。</div>
             </div>
           </div>
-          <input type="hidden" id="selectedTicketType" value="COZY CHRISTMAS PASS (RM 99)">
+          <input type="hidden" id="selectedTicketType" value="COZY CHRISTMAS PASS (RM 129)">
         </div>
 
         <div class="form-group">
@@ -377,7 +377,7 @@
         <div id="tngo-area">
           <div class="tngo-price-box">
             <div style="font-size: 11px; opacity: 0.8; margin-bottom: 4px; letter-spacing: 1px;">AMOUNT TO PAY (应付金额)</div>
-            <div id="tngo-final-price" style="font-size: 26px; font-weight: 900; color: var(--cyan-color); text-shadow: 0 0 10px rgba(0,240,255,0.4);">RM 99</div>
+            <div id="tngo-final-price" style="font-size: 26px; font-weight: 900; color: var(--cyan-color); text-shadow: 0 0 10px rgba(0,240,255,0.4);">RM 129</div>
             <div id="promo-msg" style="font-size: 10px; color: var(--cyan-color); margin-top: 6px; display: none; font-style: italic;">✓ 优惠码已生效</div>
           </div>
 
@@ -634,7 +634,7 @@
     function updateTngoPrice() {
       if (!tngoFinalPriceEl) return;
       const activeTicket = document.querySelector('#page2-ms3 .ticket-card.selected');
-      let basePrice = activeTicket ? parseInt(activeTicket.dataset.price) : 99;
+      let basePrice = activeTicket ? parseInt(activeTicket.dataset.price) : 129;
       let code = promoInput ? promoInput.value.trim() : "";
       let discount = 0;
       
