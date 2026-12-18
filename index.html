@@ -232,7 +232,7 @@
     .ticket-title { font-size: 14px; font-weight: 900; letter-spacing: 1px; }
     .ticket-title-sub { font-size: 10px; font-weight:normal; opacity: 0.8; display: block; margin-top: 2px; text-transform: uppercase;}
     .ticket-price { font-size: 22px; font-weight: 900; color: var(--text-color); text-shadow: 0 0 8px rgba(223, 127, 128, 0.4); }
-    .ticket-desc { font-size: 11px; line-height: 1.5; opacity: 0.8; font-weight: normal; }
+    .ticket-desc { font-size: 11px; line-height: 1.6; opacity: 0.85; font-weight: normal; }
     .ticket-radio { position: absolute; right: 16px; top: 22px; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--text-color); display: flex; justify-content: center; align-items: center; }
     .ticket-card.selected .ticket-radio::after, .payment-card.selected .ticket-radio::after { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--text-color); box-shadow: 0 0 5px var(--text-color); }
 
@@ -354,7 +354,13 @@
                 <div class="ticket-title">COZY CHRISTMAS PASS<span class="ticket-title-sub">圣诞睡衣派对入场票</span></div>
                 <div class="ticket-price">RM 129</div>
               </div>
-              <div class="ticket-desc">Cozy Christmas Pajama Party 专属入场资格。</div>
+              <div class="ticket-desc">
+                票价包含：<br>
+                • Free Flow 畅饮 & 小吃<br>
+                • 姜饼人活动<br>
+                • 游戏与聊天环节<br>
+                • Board Game 桌游
+              </div>
             </div>
           </div>
           <input type="hidden" id="selectedTicketType" value="COZY CHRISTMAS PASS (RM 129)">
@@ -640,7 +646,7 @@
       
       if (code !== "") {
         if (code === "thisispromocode") {
-          discount = 10;
+          discount = 30;
           promoMsgEl.style.display = 'block';
           promoMsgEl.style.color = 'var(--cyan-color)';
           promoMsgEl.textContent = `✓ 优惠码生效！已扣减 RM ${discount}`;
